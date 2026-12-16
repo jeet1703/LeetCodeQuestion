@@ -1,24 +1,24 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
+        Map<String,List<String>> mp = new HashMap<>();
+        List<List<String>> ans = new ArrayList<>();
         int n = strs.length;
-        Map<String,List<String>> ans = new HashMap<>();
-        for(String s: strs){
-            char[] c = s.toCharArray();
-            Arrays.sort(c);
-            String sortedList = new String(c);
-            if(ans.get(sortedList) == null){
-                List<String> temp = new ArrayList<>();
-                temp.add(s);
-                ans.put(sortedList,temp);
+        for(int i =0;i<n;i++){
+            char[] s = strs[i].toCharArray();
+            Arrays.sort(s);
+            String key = new String(s);
+            if(mp.containsKey(key)){
+                List<String> temp = mp.get(key);
+                temp.add(strs[i]);
+                mp.put(key,temp);
             }else{
-                List<String> temp = ans.get(sortedList);
-                temp.add(s);
-                ans.put(sortedList,temp);
+                List<String> temp = new ArrayList<>();
+                temp.add(strs[i]);
+                mp.put(key,temp);
             }
+        }   
+        mp.forEach((key,value) -> ans.add(value));
+        return ans;
 
-
-        }
-        List<List<String>> ansList = new ArrayList<>(ans.values());
-        return ansList;
     }
 }
